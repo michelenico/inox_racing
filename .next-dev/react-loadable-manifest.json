@@ -1,0 +1,20 @@
+{
+  "../node_modules/emoji-picker-react/dist/esm/chunks/chunk-R7XJISCB.mjs -> ./deferredPicker-A6MWDDKH.mjs": {
+    "id": "../node_modules/emoji-picker-react/dist/esm/chunks/chunk-R7XJISCB.mjs -> ./deferredPicker-A6MWDDKH.mjs",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_emoji-picker-react_dist_esm_chunks_deferredPicker-A6MWDDKH_mjs.js"
+    ]
+  },
+  "../node_modules/emoji-picker-react/dist/esm/chunks/chunk-V7DBC3DD.mjs -> ./emojis-VTEL5M5C.mjs": {
+    "id": "../node_modules/emoji-picker-react/dist/esm/chunks/chunk-V7DBC3DD.mjs -> ./emojis-VTEL5M5C.mjs",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_emoji-picker-react_dist_esm_chunks_emojis-VTEL5M5C_mjs.js"
+    ]
+  },
+  "components/Reactions.tsx -> emoji-picker-react": {
+    "id": "components/Reactions.tsx -> emoji-picker-react",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_emoji-picker-react_dist_esm_index_mjs.js"
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "node": {
+    "602faf572b164b1fe3a96399b2bca96e67fe7c68d4": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/raduni/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/garage/[username]/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "action-browser",
+        "app/raduni/page": "action-browser",
+        "app/garage/[username]/page": "action-browser"
+      },
+      "filename": "app/actions/social.ts",
+      "exportedName": "toggleAttendance"
+    },
+    "604fcdfa406967411ac3a52dcbd214e636c8efa1e1": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/raduni/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/garage/[username]/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "action-browser",
+        "app/raduni/page": "action-browser",
+        "app/garage/[username]/page": "action-browser"
+      },
+      "filename": "app/actions/social.ts",
+      "exportedName": "setReaction"
+    },
+    "6077800f7aec7320a1a5bbbd80e7533e75cc463f7c": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/raduni/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/garage/[username]/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "action-browser",
+        "app/raduni/page": "action-browser",
+        "app/garage/[username]/page": "action-browser"
+      },
+      "filename": "app/actions/social.ts",
+      "exportedName": "toggleFollow"
+    },
+    "6089ad33f693ac5d15c82a5896dc0cc0e4c84e2711": {
+      "workers": {
+        "app/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/raduni/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/garage/[username]/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Factions%2Fsocial.ts%22%2C%5B%7B%22id%22%3A%22602faf572b164b1fe3a96399b2bca96e67fe7c68d4%22%2C%22exportedName%22%3A%22toggleAttendance%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%22604fcdfa406967411ac3a52dcbd214e636c8efa1e1%22%2C%22exportedName%22%3A%22setReaction%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226077800f7aec7320a1a5bbbd80e7533e75cc463f7c%22%2C%22exportedName%22%3A%22toggleFollow%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%2C%7B%22id%22%3A%226089ad33f693ac5d15c82a5896dc0cc0e4c84e2711%22%2C%22exportedName%22%3A%22toggleSave%22%2C%22filename%22%3A%22app%2Factions%2Fsocial.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/page": "action-browser",
+        "app/raduni/page": "action-browser",
+        "app/garage/[username]/page": "action-browser"
+      },
+      "filename": "app/actions/social.ts",
+      "exportedName": "toggleSave"
+    },
+    "00363022e4ef773e45d4b28d09efff7540f93ef297": {
+      "workers": {
+        "app/login/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Flogin%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200363022e4ef773e45d4b28d09efff7540f93ef297%22%2C%22exportedName%22%3A%22logout%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%22600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8%22%2C%22exportedName%22%3A%22login%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%2260ef2396ae147960633e902fdd18e718de5b1123c0%22%2C%22exportedName%22%3A%22register%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/registrazione/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Flogin%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200363022e4ef773e45d4b28d09efff7540f93ef297%22%2C%22exportedName%22%3A%22logout%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%22600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8%22%2C%22exportedName%22%3A%22login%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%2260ef2396ae147960633e902fdd18e718de5b1123c0%22%2C%22exportedName%22%3A%22register%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/garage/[username]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Flogin%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200363022e4ef773e45d4b28d09efff7540f93ef297%22%2C%22exportedName%22%3A%22logout%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%22600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8%22%2C%22exportedName%22%3A%22login%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%2260ef2396ae147960633e902fdd18e718de5b1123c0%22%2C%22exportedName%22%3A%22register%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/login/page": "action-browser",
+        "app/registrazione/page": "action-browser",
+        "app/garage/[username]/page": "rsc"
+      },
+      "filename": "app/login/actions.ts",
+      "exportedName": "logout"
+    },
+    "600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8": {
+      "workers": {
+        "app/login/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Flogin%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200363022e4ef773e45d4b28d09efff7540f93ef297%22%2C%22exportedName%22%3A%22logout%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%22600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8%22%2C%22exportedName%22%3A%22login%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%2260ef2396ae147960633e902fdd18e718de5b1123c0%22%2C%22exportedName%22%3A%22register%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/registrazione/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Flogin%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200363022e4ef773e45d4b28d09efff7540f93ef297%22%2C%22exportedName%22%3A%22logout%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%22600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8%22%2C%22exportedName%22%3A%22login%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%2260ef2396ae147960633e902fdd18e718de5b1123c0%22%2C%22exportedName%22%3A%22register%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/garage/[username]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Flogin%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200363022e4ef773e45d4b28d09efff7540f93ef297%22%2C%22exportedName%22%3A%22logout%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%22600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8%22%2C%22exportedName%22%3A%22login%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%2260ef2396ae147960633e902fdd18e718de5b1123c0%22%2C%22exportedName%22%3A%22register%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/login/page": "action-browser",
+        "app/registrazione/page": "action-browser",
+        "app/garage/[username]/page": "rsc"
+      },
+      "filename": "app/login/actions.ts",
+      "exportedName": "login"
+    },
+    "60ef2396ae147960633e902fdd18e718de5b1123c0": {
+      "workers": {
+        "app/login/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Flogin%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200363022e4ef773e45d4b28d09efff7540f93ef297%22%2C%22exportedName%22%3A%22logout%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%22600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8%22%2C%22exportedName%22%3A%22login%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%2260ef2396ae147960633e902fdd18e718de5b1123c0%22%2C%22exportedName%22%3A%22register%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/registrazione/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Flogin%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200363022e4ef773e45d4b28d09efff7540f93ef297%22%2C%22exportedName%22%3A%22logout%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%22600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8%22%2C%22exportedName%22%3A%22login%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%2260ef2396ae147960633e902fdd18e718de5b1123c0%22%2C%22exportedName%22%3A%22register%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        },
+        "app/garage/[username]/page": {
+          "moduleId": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fapp%2Fapplet%2Fsrc%2Fapp%2Flogin%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200363022e4ef773e45d4b28d09efff7540f93ef297%22%2C%22exportedName%22%3A%22logout%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%22600eaf74d3acc45018da1b97f8a48d06cdb5f8f7e8%22%2C%22exportedName%22%3A%22login%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%2C%7B%22id%22%3A%2260ef2396ae147960633e902fdd18e718de5b1123c0%22%2C%22exportedName%22%3A%22register%22%2C%22filename%22%3A%22app%2Flogin%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/login/page": "action-browser",
+        "app/registrazione/page": "action-browser",
+        "app/garage/[username]/page": "rsc"
+      },
+      "filename": "app/login/actions.ts",
+      "exportedName": "register"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "wb5fkmMaeOVBmQiE82A1I0YHuMVs3ojVukd+9YOyoTk="
+}
