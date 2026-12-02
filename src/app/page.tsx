@@ -1,14 +1,17 @@
+"use client";
+
+import { Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { PostCard } from "@/components/PostCard";
 import { IconBell, IconSearch } from "@/components/Icons";
-import { loadFeed } from "@/lib/feed";
-import { getCurrentUser } from "@/lib/supabase/server";
+import { selectFeed, useCommunityState } from "@/lib/store";
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ vista?: string }> }) {
-  const { vista } = await searchParams;
-  const followingOnly = vista === "seguiti";
-  const { supabase, user } = await getCurrentUser();
-  const posts = await loadFeed(supabase, user?.id ?? null, { followingOnly });
+function FeedContent() {
+  const searchParams = useSearchParams();
+  const followingOnly = searchParams.get("vista") === "seguiti";
+  const { state } = useCommunityState();
+  const posts = selectFeed(state, { followingOnly });
 
   return (
     <main className="screen">
@@ -42,9 +45,17 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
         </div>
       ) : (
         <div className="stack">
-          {posts.map((p) => <PostCard key={p.id} post={p} viewerId={user?.id ?? null} />)}
+          {posts.map((p) => <PostCard key={p.id} post={p} viewerId={state.currentUserId} />)}
         </div>
       )}
     </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<main className="screen" />}>
+      <FeedContent />
+    </Suspense>
   );
 }

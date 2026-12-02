@@ -1,51 +1,75 @@
+"use client";
+
+import { Suspense } from "react";
 import Link from "next/link";
-import { getCurrentUser } from "@/lib/supabase/server";
+import { useSearchParams } from "next/navigation";
 import { timeAgo } from "@/lib/media";
+import { useCommunityState } from "@/lib/store";
 
-export default async function ForumPage({ searchParams }: { searchParams: Promise<{ categoria?: string }> }) {
-  const { categoria } = await searchParams;
-  const { supabase } = await getCurrentUser();
-  const { data: categories } = await supabase.from("forum_categories").select("id, slug, name").order("position");
-  const active = categories?.find((c) => c.slug === categoria);
+function ForumContent() {
+  const searchParams = useSearchParams();
+  const categoria = searchParams.get("categoria");
+  const { state } = useCommunityState();
 
-  let query = supabase
-    .from("forum_threads")
-    .select("id, title, last_activity_at, category:forum_categories(name), author:profiles!forum_threads_author_id_fkey(display_name), replies:forum_replies(count)")
-    .is("deleted_at", null)
-    .order("last_activity_at", { ascending: false })
-    .limit(40);
-  if (active) query = query.eq("category_id", active.id);
-  const { data: threads } = await query;
+  const categories = [...state.forum_categories].sort((a, b) => a.position - b.position);
+  const active = categories.find((c) => c.slug === categoria);
+
+  const threads = state.forum_threads
+    .filter((t) => !t.deleted_at && (!active || t.category_id === active.id))
+    .sort((a, b) => (a.last_activity_at < b.last_activity_at ? 1 : -1))
+    .slice(0, 40);
 
   return (
     <main className="screen">
       <header className="topbar">
         <h1 className="title">Forum</h1>
-        <Link href={`/forum/nuova${active ? `?categoria=${active.slug}` : ""}`} className="btn btn-primary" style={{ height: 44 }}>Nuova discussione</Link>
+        <Link
+          href={`/forum/nuova${active ? `?categoria=${active.slug}` : ""}`}
+          className="btn btn-primary"
+          style={{ height: 44 }}
+        >
+          Nuova discussione
+        </Link>
       </header>
 
       <nav className="chips" aria-label="Categorie">
-        <Link href="/forum" className="chip" aria-current={!active ? "page" : undefined}>Tutte</Link>
-        {categories?.map((c) => (
-          <Link key={c.id} href={`/forum?categoria=${c.slug}`} className="chip" aria-current={active?.id === c.id ? "page" : undefined}>{c.name}</Link>
+        <Link href="/forum" className="chip" aria-current={!active ? "page" : undefined}>
+          Tutte
+        </Link>
+        {categories.map((c) => (
+          <Link
+            key={c.id}
+            href={`/forum?categoria=${c.slug}`}
+            className="chip"
+            aria-current={active?.id === c.id ? "page" : undefined}
+          >
+            {c.name}
+          </Link>
         ))}
       </nav>
 
-      {!threads?.length ? (
-        <div className="empty"><h2>Nessuna discussione</h2><p>Apri tu la prima.</p></div>
+      {threads.length === 0 ? (
+        <div className="empty">
+          <h2>Nessuna discussione</h2>
+          <p>Apri tu la prima.</p>
+        </div>
       ) : (
         <div className="stack">
           {threads.map((t) => {
-            const row = t as unknown as {
-              id: string; title: string; last_activity_at: string;
-              category: { name: string } | null; author: { display_name: string } | null; replies: { count: number }[];
-            };
-            const n = row.replies?.[0]?.count ?? 0;
+            const cat = categories.find((c) => c.id === t.category_id);
+            const author = state.profiles.find((p) => p.id === t.author_id);
+            const n = state.forum_replies.filter((r) => r.thread_id === t.id && !r.deleted_at).length;
             return (
-              <Link key={row.id} href={`/forum/${row.id}`} className="event" style={{ display: "block" }}>
-                <div className="event-title" style={{ fontSize: 20 }}>{row.title}</div>
+              <Link
+                key={t.id}
+                href={`/forum/thread?id=${encodeURIComponent(t.id)}`}
+                className="event"
+                style={{ display: "block" }}
+              >
+                <div className="event-title" style={{ fontSize: 20 }}>{t.title}</div>
                 <div className="post-meta" style={{ fontSize: 13, marginTop: 4 }}>
-                  {row.category?.name}, di {row.author?.display_name}, {n === 1 ? "1 risposta" : `${n} risposte`}, {timeAgo(row.last_activity_at)}
+                  {cat?.name}, di {author?.display_name ?? "Utente"},{" "}
+                  {n === 1 ? "1 risposta" : `${n} risposte`}, {timeAgo(t.last_activity_at)}
                 </div>
               </Link>
             );
@@ -53,5 +77,13 @@ export default async function ForumPage({ searchParams }: { searchParams: Promis
         </div>
       )}
     </main>
+  );
+}
+
+export default function ForumPage() {
+  return (
+    <Suspense fallback={<main className="screen" />}>
+      <ForumContent />
+    </Suspense>
   );
 }

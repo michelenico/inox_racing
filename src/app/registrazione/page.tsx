@@ -16,8 +16,15 @@ export default function RegistrazionePage() {
       </header>
       <div className="auth-card stack">
         <RegisterForm />
-        <p className="notice">Hai già un account? <Link href="/login" style={{ color: "var(--accent-text)", fontWeight: 600 }}>Accedi</Link></p>
-        <p className="hint">Sei cliente Inox Racing Puglia? Dopo la registrazione potrai richiedere il badge di cliente verificato.</p>
+        <p className="notice">
+          Hai già un account?{" "}
+          <Link href="/login" style={{ color: "var(--accent-text)", fontWeight: 600 }}>
+            Accedi
+          </Link>
+        </p>
+        <p className="hint">
+          Sei cliente Inox Racing Puglia? Dopo la registrazione potrai richiedere il badge di cliente verificato.
+        </p>
       </div>
     </main>
   );

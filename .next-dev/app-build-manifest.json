@@ -16,6 +16,16 @@
       "static/chunks/main-app.js",
       "static/chunks/app/forum/page.js"
     ],
+    "/forum/nuova/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/forum/nuova/page.js"
+    ],
+    "/forum/thread/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/forum/thread/page.js"
+    ],
     "/raduni/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
@@ -41,15 +51,30 @@
       "static/chunks/main-app.js",
       "static/chunks/app/registrazione/page.js"
     ],
+    "/pubblica/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/pubblica/page.js"
+    ],
+    "/notifiche/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/notifiche/page.js"
+    ],
+    "/garage/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/garage/page.js"
+    ],
     "/garage/[username]/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/garage/[username]/page.js"
     ],
-    "/api/media/[...key]/route": [
+    "/garage/nuova-auto/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/api/media/[...key]/route.js"
+      "static/chunks/app/garage/nuova-auto/page.js"
     ]
   }
 }

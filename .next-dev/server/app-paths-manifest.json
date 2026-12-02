@@ -1,11 +1,16 @@
 {
-  "/api/media/[...key]/route": "app/api/media/[...key]/route.js",
   "/page": "app/page.js",
   "/forum/page": "app/forum/page.js",
+  "/forum/nuova/page": "app/forum/nuova/page.js",
   "/raduni/page": "app/raduni/page.js",
+  "/forum/thread/page": "app/forum/thread/page.js",
   "/contest/page": "app/contest/page.js",
   "/cerca/page": "app/cerca/page.js",
   "/login/page": "app/login/page.js",
   "/registrazione/page": "app/registrazione/page.js",
-  "/garage/[username]/page": "app/garage/[username]/page.js"
+  "/pubblica/page": "app/pubblica/page.js",
+  "/notifiche/page": "app/notifiche/page.js",
+  "/garage/page": "app/garage/page.js",
+  "/garage/[username]/page": "app/garage/[username]/page.js",
+  "/garage/nuova-auto/page": "app/garage/nuova-auto/page.js"
 }

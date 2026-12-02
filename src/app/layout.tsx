@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { BottomNav } from "@/components/BottomNav";
 import { RegisterSW } from "@/components/RegisterSW";
-import { getCurrentUser } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "INOX COMMUNITY",
@@ -19,14 +18,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { supabase, user } = await getCurrentUser();
-  let username: string | null = null;
-  if (user) {
-    const { data } = await supabase.from("profiles").select("username").eq("id", user.id).single();
-    username = data?.username ?? null;
-  }
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="it">
       <head>
@@ -39,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         {children}
-        <BottomNav username={username} />
+        <BottomNav />
         <RegisterSW />
       </body>
     </html>

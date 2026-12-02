@@ -1,37 +1,53 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+"use client";
 
-async function addVehicle(form: FormData) {
-  "use server";
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect("/login");
-  const year = Number(form.get("year")) || null;
-  await supabase.from("vehicles").insert({
-    owner_id: data.user.id,
-    make: String(form.get("make")).trim(),
-    model: String(form.get("model")).trim(),
-    year,
-    engine: String(form.get("engine") ?? "").trim() || null,
-    mods: String(form.get("mods") ?? "").trim() || null,
-  });
-  const { data: me } = await supabase.from("profiles").select("username").eq("id", data.user.id).single();
-  redirect(`/garage/${me?.username}`);
-}
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { addVehicle, useCommunityState } from "@/lib/store";
 
-export default async function NewVehiclePage() {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect("/login?next=/garage/nuova-auto");
+export default function NewVehiclePage() {
+  const router = useRouter();
+  const { state, ready } = useCommunityState();
+
+  useEffect(() => {
+    if (ready && !state.currentUserId) {
+      router.replace("/login?next=/garage/nuova-auto");
+    }
+  }, [ready, state.currentUserId, router]);
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const year = Number(form.get("year")) || null;
+    const username = addVehicle({
+      make: String(form.get("make") ?? ""),
+      model: String(form.get("model") ?? ""),
+      year,
+      engine: String(form.get("engine") ?? ""),
+      mods: String(form.get("mods") ?? ""),
+    });
+    router.push(username ? `/garage?u=${encodeURIComponent(username)}` : "/");
+  }
 
   return (
     <main className="screen">
       <header className="topbar"><h1 className="title">Aggiungi auto</h1></header>
-      <form action={addVehicle} className="form auth-card">
-        <div className="field"><label htmlFor="make">Marca</label><input id="make" name="make" className="input" required maxLength={40} /></div>
-        <div className="field"><label htmlFor="model">Modello</label><input id="model" name="model" className="input" required maxLength={60} /></div>
-        <div className="field"><label htmlFor="year">Anno</label><input id="year" name="year" type="number" min={1900} max={2100} className="input" /></div>
-        <div className="field"><label htmlFor="engine">Motorizzazione</label><input id="engine" name="engine" className="input" maxLength={80} /></div>
+      <form onSubmit={onSubmit} className="form auth-card">
+        <div className="field">
+          <label htmlFor="make">Marca</label>
+          <input id="make" name="make" className="input" required maxLength={40} />
+        </div>
+        <div className="field">
+          <label htmlFor="model">Modello</label>
+          <input id="model" name="model" className="input" required maxLength={60} />
+        </div>
+        <div className="field">
+          <label htmlFor="year">Anno</label>
+          <input id="year" name="year" type="number" min={1900} max={2100} className="input" />
+        </div>
+        <div className="field">
+          <label htmlFor="engine">Motorizzazione</label>
+          <input id="engine" name="engine" className="input" maxLength={80} />
+        </div>
         <div className="field">
           <label htmlFor="mods">Modifiche</label>
           <textarea id="mods" name="mods" className="textarea" maxLength={2000} />

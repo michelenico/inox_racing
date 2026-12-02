@@ -1,9 +1,17 @@
 export function mediaUrl(key: string | null | undefined) {
   if (!key) return null;
-  if (key.startsWith("/") || key.startsWith("http://") || key.startsWith("https://")) return key;
+  if (
+    key.startsWith("data:") ||
+    key.startsWith("blob:") ||
+    key.startsWith("/") ||
+    key.startsWith("http://") ||
+    key.startsWith("https://")
+  ) {
+    return key;
+  }
   const base = process.env.NEXT_PUBLIC_MEDIA_URL?.replace(/\/$/, "");
   if (base) return `${base}/${key}`;
-  return `/api/media/${key}`;
+  return `/${key}`;
 }
 
 export const QUICK_REACTIONS = ["🔥", "💨", "✈️", "😍", "👏", "😂"] as const;

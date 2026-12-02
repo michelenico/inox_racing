@@ -1,17 +1,48 @@
 "use client";
 
-import { useActionState } from "react";
-import { register, type AuthState } from "../login/actions";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { registerUser } from "@/lib/store";
 
 export function RegisterForm() {
-  const [state, action, pending] = useActionState<AuthState, FormData>(register, {});
-  if (state.notice) return <p className="notice" role="status">{state.notice}</p>;
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setPending(true);
+    setError(null);
+    const form = new FormData(e.currentTarget);
+    const res = registerUser({
+      username: String(form.get("username") ?? ""),
+      displayName: String(form.get("display_name") ?? ""),
+      email: String(form.get("email") ?? ""),
+      password: String(form.get("password") ?? ""),
+    });
+    if (res.error) {
+      setError(res.error);
+      setPending(false);
+      return;
+    }
+    router.push("/");
+  }
+
   return (
-    <form action={action} className="form">
+    <form onSubmit={onSubmit} className="form">
       <div className="field">
         <label htmlFor="username">Username</label>
-        <input id="username" name="username" className="input" autoComplete="username" required minLength={3} maxLength={24} pattern="[a-z0-9_.]{3,24}" />
-        <span className="hint">Sarà l'indirizzo del tuo garage, per esempio /garage/marco_r</span>
+        <input
+          id="username"
+          name="username"
+          className="input"
+          autoComplete="username"
+          required
+          minLength={3}
+          maxLength={24}
+          pattern="[a-z0-9_.]{3,24}"
+        />
+        <span className="hint">Sarà l&apos;indirizzo del tuo garage, per esempio /garage?u=marco_r</span>
       </div>
       <div className="field">
         <label htmlFor="display_name">Nome visibile</label>
@@ -23,10 +54,20 @@ export function RegisterForm() {
       </div>
       <div className="field">
         <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" className="input" autoComplete="new-password" minLength={8} required />
+        <input
+          id="password"
+          name="password"
+          type="password"
+          className="input"
+          autoComplete="new-password"
+          minLength={8}
+          required
+        />
       </div>
-      {state.error && <p className="error" role="alert">{state.error}</p>}
-      <button className="btn btn-primary" disabled={pending}>{pending ? "Creazione account" : "Crea account"}</button>
+      {error && <p className="error" role="alert">{error}</p>}
+      <button className="btn btn-primary" disabled={pending}>
+        {pending ? "Creazione account" : "Crea account"}
+      </button>
     </form>
   );
 }

@@ -2,22 +2,22 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { createPost } from "./actions";
+import { createPost } from "@/lib/store";
 
-type Prepared = { blob: Blob; width: number; height: number; preview: string };
+type Prepared = { dataUrl: string; width: number; height: number };
 
-/** Ridimensiona a max 2048 px e converte in JPEG. Così anche le foto HEIC degli iPhone diventano leggibili ovunque. */
+/** Ridimensiona a max 1200 px e converte in JPEG data URL per funzionare senza server/storage esterno. */
 async function prepareImage(file: File): Promise<Prepared> {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 2048 / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
   const width = Math.round(bitmap.width * scale);
   const height = Math.round(bitmap.height * scale);
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   canvas.getContext("2d")!.drawImage(bitmap, 0, 0, width, height);
-  const blob = await new Promise<Blob>((ok, ko) => canvas.toBlob((b) => (b ? ok(b) : ko(new Error("Conversione fallita"))), "image/jpeg", 0.85));
-  return { blob, width, height, preview: URL.createObjectURL(blob) };
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+  return { dataUrl, width, height };
 }
 
 export function PublishForm({ vehicles }: { vehicles: { id: string; make: string; model: string }[] }) {
@@ -30,57 +30,55 @@ export function PublishForm({ vehicles }: { vehicles: { id: string; make: string
     if (!list) return;
     setError(null);
     try {
-      const prepared = await Promise.all(Array.from(list).slice(0, 10 - images.length).map(prepareImage));
+      const prepared = await Promise.all(
+        Array.from(list).slice(0, 10 - images.length).map(prepareImage),
+      );
       setImages((cur) => [...cur, ...prepared]);
     } catch {
       setError("Non riesco a leggere una delle foto. Prova con un'altra immagine.");
     }
   }
 
-  async function onSubmit(form: FormData) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     if (images.length === 0) return setError("Aggiungi almeno una foto.");
     setBusy(true);
     setError(null);
+    const form = new FormData(e.currentTarget);
     try {
-      const media = [];
-      for (const img of images) {
-        const res = await fetch("/api/upload", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contentType: "image/jpeg", size: img.blob.size }),
-        });
-        if (!res.ok) throw new Error((await res.json()).error ?? "Caricamento non riuscito");
-        const { url, key } = await res.json();
-        const put = await fetch(url, { method: "PUT", headers: { "Content-Type": "image/jpeg" }, body: img.blob });
-        if (!put.ok) throw new Error("Caricamento non riuscito");
-        media.push({ key, width: img.width, height: img.height });
-      }
-      await createPost({
+      createPost({
         caption: String(form.get("caption") ?? ""),
         city: String(form.get("city") ?? ""),
         vehicleId: (form.get("vehicle") as string) || null,
-        media,
+        media: images,
       });
       router.push("/");
-      router.refresh();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Pubblicazione non riuscita");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Pubblicazione non riuscita");
       setBusy(false);
     }
   }
 
   return (
-    <form action={onSubmit} className="form auth-card">
+    <form onSubmit={onSubmit} className="form auth-card">
       <div className="field">
         <label htmlFor="photos">Foto</label>
-        <input id="photos" type="file" accept="image/*" multiple onChange={(e) => onFiles(e.target.files)} className="input" style={{ paddingTop: 12 }} />
+        <input
+          id="photos"
+          type="file"
+          accept="image/*"
+          multiple
+          onChange={(e) => onFiles(e.target.files)}
+          className="input"
+          style={{ paddingTop: 12 }}
+        />
         <span className="hint">Fino a 10 foto. Se si vede la targa, valuta se coprirla prima di pubblicare.</span>
       </div>
       {images.length > 0 && (
         <div className="grid-2">
           {images.map((img, i) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={img.preview} src={img.preview} alt={`Foto ${i + 1}`} />
+            <img key={`${img.dataUrl.slice(0, 32)}-${i}`} src={img.dataUrl} alt={`Foto ${i + 1}`} />
           ))}
         </div>
       )}
@@ -89,14 +87,26 @@ export function PublishForm({ vehicles }: { vehicles: { id: string; make: string
           <label htmlFor="vehicle">Auto</label>
           <select id="vehicle" name="vehicle" className="select">
             <option value="">Nessuna</option>
-            {vehicles.map((v) => <option key={v.id} value={v.id}>{v.make} {v.model}</option>)}
+            {vehicles.map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.make} {v.model}
+              </option>
+            ))}
           </select>
         </div>
       )}
-      <div className="field"><label htmlFor="caption">Descrizione</label><textarea id="caption" name="caption" className="textarea" maxLength={1000} /></div>
-      <div className="field"><label htmlFor="city">Città</label><input id="city" name="city" className="input" maxLength={60} /></div>
+      <div className="field">
+        <label htmlFor="caption">Descrizione</label>
+        <textarea id="caption" name="caption" className="textarea" maxLength={1000} />
+      </div>
+      <div className="field">
+        <label htmlFor="city">Città</label>
+        <input id="city" name="city" className="input" maxLength={60} />
+      </div>
       {error && <p className="error" role="alert">{error}</p>}
-      <button className="btn btn-primary" disabled={busy}>{busy ? "Pubblicazione in corso" : "Pubblica"}</button>
+      <button className="btn btn-primary" disabled={busy}>
+        {busy ? "Pubblicazione in corso" : "Pubblica"}
+      </button>
     </form>
   );
 }
